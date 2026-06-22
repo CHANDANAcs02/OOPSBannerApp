@@ -1,136 +1,93 @@
+import java.util.HashMap;
+
 /**
- * OOPSBannerApp UC7 - Store Character Pattern in a Class
+ * OOPSBannerApp UC8 - Use Map for Character Patterns and Render via Function
  *
- * This use case extends UC6 by implementing a CharacterPatternMap class
- * to encapsulate character-to-pattern mappings.
+ * This use case extends UC7 by utilizing the Collections Framework to manage
+ * character patterns in a more flexible and efficient manner.
  *
  * @author Developer
- * @version 7.0
+ * @version 8.0
  */
-
 public class OOPSBannerApp {
 
     /**
-     * CharacterPatternMap - Inner class for storing character-to-pattern mappings
+     * Creates a HashMap containing ASCII art patterns for supported characters.
+     *
+     * @return a HashMap where keys are characters and values are String arrays
      */
-    static class CharacterPatternMap {
+    public static HashMap<Character, String[]> createCharacterMap() {
 
-        Character character;
-        String[] pattern;
+        HashMap<Character, String[]> charMap = new HashMap<>();
 
-        public CharacterPatternMap(Character character, String[] pattern) {
-            this.character = character;
-            this.pattern = pattern;
-        }
+        charMap.put('O', new String[]{
+                "   ***   ",
+                " **   ** ",
+                "**     **",
+                "**     **",
+                "**     **",
+                " **   ** ",
+                "   ***   "
+        });
 
-        public Character getCharacter() {
-            return character;
-        }
+        charMap.put('P', new String[]{
+                " ****** ",
+                " **   **",
+                "**    **",
+                "******  ",
+                "**      ",
+                "**      ",
+                "**      "
+        });
 
-        public String[] getPattern() {
-            return pattern;
-        }
+        charMap.put('S', new String[]{
+                " ***** ",
+                " **    ",
+                "**     ",
+                " ***   ",
+                "    ** ",
+                "     **",
+                " ***** "
+        });
+
+        return charMap;
     }
 
     /**
-     * Create and initialize CharacterPatternMap array
+     * Displays the banner message using the provided character map.
+     *
+     * @param message message to display
+     * @param charMap character-to-pattern map
      */
-    public static CharacterPatternMap[] createCharacterPatternMaps() {
+    public static void displayBanner(String message,
+                                     HashMap<Character, String[]> charMap) {
 
-        CharacterPatternMap[] characterPatternMap = new CharacterPatternMap[4];
+        int patternHeight = charMap.get('O').length;
 
-        characterPatternMap[0] = new CharacterPatternMap('O',
-                new String[]{
-                        "   ***   ",
-                        " **   ** ",
-                        "**     **",
-                        "**     **",
-                        "**     **",
-                        " **   ** ",
-                        "   ***   "
-                });
+        for (int line = 0; line < patternHeight; line++) {
 
-        characterPatternMap[1] = new CharacterPatternMap('P',
-                new String[]{
-                        " ****** ",
-                        " **   **",
-                        "**    **",
-                        "******  ",
-                        "**      ",
-                        "**      ",
-                        "**      "
-                });
+            StringBuilder sb = new StringBuilder();
 
-        characterPatternMap[2] = new CharacterPatternMap('S',
-                new String[]{
-                        " ***** ",
-                        " **    ",
-                        "**     ",
-                        " ***   ",
-                        "    ** ",
-                        "     **",
-                        " ***** "
-                });
+            for (char ch : message.toCharArray()) {
 
-        characterPatternMap[3] = new CharacterPatternMap(' ',
-                new String[]{
-                        " ",
-                        " ",
-                        " ",
-                        " ",
-                        " ",
-                        " ",
-                        " "
-                });
+                String[] pattern = charMap.get(ch);
 
-        return characterPatternMap;
-    }
-
-    /**
-     * Retrieve pattern for a character
-     */
-    public static String[] getCharacterPattern(char ch,
-                                               CharacterPatternMap[] charMaps) {
-
-        for (CharacterPatternMap charMap : charMaps) {
-            if (charMap.getCharacter() == ch) {
-                return charMap.getPattern();
-            }
-        }
-
-        return getCharacterPattern(' ', charMaps);
-    }
-
-    /**
-     * Print message using ASCII patterns
-     */
-    public static void printMessage(String message,
-                                    CharacterPatternMap[] charMaps) {
-
-        for (int i = 0; i < 7; i++) {
-
-            for (int j = 0; j < message.length(); j++) {
-
-                String[] pattern =
-                        getCharacterPattern(message.charAt(j), charMaps);
-
-                System.out.print(pattern[i] + " ");
+                sb.append(pattern[line]).append(" ");
             }
 
-            System.out.println();
+            System.out.println(sb.toString());
         }
     }
 
     /**
-     * Main method
+     * Main entry point
      */
     public static void main(String[] args) {
 
-        CharacterPatternMap[] charMaps =
-                createCharacterPatternMaps();
+        HashMap<Character, String[]> charMap = createCharacterMap();
 
         String message = "OOPS";
 
-        printMessage(message, charMaps);
+        displayBanner(message, charMap);
     }
 }
